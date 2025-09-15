@@ -15,7 +15,7 @@ def parse(input_path: Path) -> list[str]:
     return input_path.read_text().strip().split('\n')
 
 
-def get_sorted_locations(lines: list[str]) -> (list[int], list[int]):
+def get_sorted_locations(lines: list[str]) -> tuple[list[int], list[int]]:
     split_lines = map(lambda line: line.split(), lines)
     transposed_lines = zip(*split_lines)
     column1, column2 = [map(int, num) for num in transposed_lines]
